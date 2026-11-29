@@ -13,10 +13,12 @@ import java.net.MalformedURLException;
 import java.net.URL;
 
 abstract public class AbstractTest {
-
-    protected final static String baseUrl = "https://angular.realworld.io";
-    protected final static String UI_URL = "https://angular.realworld.io";
-    protected final static String API_URL = "https://conduit.productionready.io";
+    
+    protected static final String BASE_URL = "https://demo.realworld.show";
+    protected static final String UI_URL = "https://demo.realworld.show";
+    protected static final String API_URL = "https://api.realworld.show";
+    
+    
     protected WebDriver driver;
     protected WebDriverWait wait;
 
@@ -29,7 +31,7 @@ abstract public class AbstractTest {
         } else {
             driver = new RemoteWebDriver(new URL(gridUrl), DesiredCapabilities.chrome());
         }
-        driver.get(baseUrl);
+        driver.get(BASE_URL);
         wait = new WebDriverWait(driver, 2);
     }
 
