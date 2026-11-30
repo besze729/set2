@@ -4,11 +4,15 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.not;
 
 public class SearchingByTagTest extends AbstractTest {
 
@@ -26,22 +30,22 @@ public class SearchingByTagTest extends AbstractTest {
         Assert.assertEquals(selectedTag, tagName);
     }
 
-    @Test
-    public void apiVerification1() {
-        String tag = "test";
-        given().baseUri(API_URL).when().get("/api/articles?tag={tag}&limit=10&offset=0", tag).then().statusCode(200).body("articles.tagList", hasItem("test"));
+    @DataProvider(name = "articleTags")
+    public Object[][] articleTags() {
+        return new Object[][] {
+                {"test"},
+                {"simple"},
+                {"cypress"}
+        };
     }
 
-    @Test
-    public void apiVerification2() {
-        String tag = "simple";
-        given().baseUri(API_URL).when().get("/api/articles?tag={tag}&limit=10&offset=0", tag).then().statusCode(200).body("articles.tagList", hasItem("simple"));
-    }
-
-    @Test
-    public void apiVerification3() {
-        String tag = "cypress";
-        given().baseUri(API_URL).when().get("/api/articles?tag={tag}&limit=10&offset=0", tag).then().statusCode(200).body("articles.tagList", hasItem("cyprus"));
+    @Test(dataProvider = "articleTags")
+    public void apiVerificationByArticlesTag(String tag) {
+        given().baseUri(API_URL)
+                .when().get("/api/articles?tag={tag}&limit=10&offset=0", tag)
+                .then().statusCode(200)
+                .body("articles.tagList", not(empty()))
+                .body("articles.tagList", everyItem(hasItem(tag)));
     }
 
     @Test
