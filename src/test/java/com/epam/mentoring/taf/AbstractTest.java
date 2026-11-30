@@ -13,12 +13,13 @@ import java.net.MalformedURLException;
 import java.net.URL;
 
 abstract public class AbstractTest {
-    
-    protected static final String BASE_URL = "https://demo.realworld.show";
-    protected static final String UI_URL = "https://demo.realworld.show";
-    protected static final String API_URL = "https://api.realworld.show";
-    
-    
+
+    protected static final String BASE_URL = "https://conduit-realworld-example-app.fly.dev";
+
+    protected static final String UI_URL = "https://conduit-realworld-example-app.fly.dev";
+
+    protected static final String API_URL = "https://conduit-realworld-example-app.fly.dev";
+
     protected WebDriver driver;
     protected WebDriverWait wait;
 
