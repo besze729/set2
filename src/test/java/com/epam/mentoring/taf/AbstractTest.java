@@ -14,13 +14,17 @@ import java.net.URL;
 
 abstract public class AbstractTest {
 
-    protected static final String BASE_URL = "https://conduit-realworld-example-app.fly.dev";
+    protected static final String BASE_URL = System.getProperty("base.url");
 
     protected WebDriver driver;
     protected WebDriverWait wait;
 
     @BeforeClass
     public void initialisation() throws MalformedURLException {
+        if (BASE_URL == null || BASE_URL.isBlank()) {
+            throw new IllegalStateException("Set the application base URL with -Dbase.url=<URL>.");
+        }
+
         String gridUrl = System.getProperty("grid.url");
         if (gridUrl == null) {
             WebDriverManager.chromedriver().setup();
@@ -34,7 +38,9 @@ abstract public class AbstractTest {
 
     @AfterClass
     public void terminate() {
-        driver.quit();
+        if (driver != null) {
+            driver.quit();
+        }
     }
 
 }

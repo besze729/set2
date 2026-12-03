@@ -11,18 +11,25 @@ This is a test automation framework with a list of the tests for [Real World exa
 | Google Chrome (latest) | https://www.google.com/chrome/ |
 
 ## Execution
-To trigger the tests on local environment use follow command:
-```sh
-mvn test
-```
-This command will download [chromedriver](https://chromedriver.chromium.org) and trigger your tests against Google Chrome
 
-You can also trigger the test against [Selenium Grid](https://www.selenium.dev/documentation/en/grid/) using following command:
+Pass the RealWorld application's base URL on every test run using `-Dbase.url=<URL>`.
+Replace `https://your-realworld-app.example` with the URL of your test environment.
+
+Run the tests locally in Google Chrome:
+
 ```sh
-mvn test -Dgrid.url=[url]
+mvn test "-Dbase.url=https://your-realworld-app.example"
 ```
-where:
-- `[url]` - link to your Selenium Grid instance, example: http://localhost:4444/wd/hub  
+
+The local run uses [ChromeDriver](https://chromedriver.chromium.org).
+
+To run on [Selenium Grid](https://www.selenium.dev/documentation/en/grid/), pass the hub URL as `grid.url`:
+
+```sh
+mvn test "-Dbase.url=https://your-realworld-app.example" "-Dgrid.url=http://localhost:4444/wd/hub"
+```
+
+For Bitbucket Pipelines, set the `BASE_URL` repository variable to the RealWorld application's URL.
 
 ## License
 MIT
