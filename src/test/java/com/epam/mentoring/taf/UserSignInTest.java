@@ -41,12 +41,12 @@ public class UserSignInTest extends AbstractTest {
 
     @Test
     public void apiVerification() {
-        given().baseUri(API_URL).when().contentType(ContentType.JSON).body(String.format("{\"user\":{\"email\":\"%s\",\"password\":\"%s\"}}", email, password)).post("/api/users/login").then().statusCode(200).body("user.email", is(email));
+        given().baseUri(BASE_URL).when().contentType(ContentType.JSON).body(String.format("{\"user\":{\"email\":\"%s\",\"password\":\"%s\"}}", email, password)).post("/api/users/login").then().statusCode(200).body("user.email", is(email));
     }
 
     @Test
     public void apiNegativeVerification() {
-        given().baseUri(API_URL).when().contentType(ContentType.JSON).body(String.format("{\"user\":{\"email\":\"%s\",\"password\":\"%s\"}}", email, "wrong_password")).post("/api/users/login").then().statusCode(422).body("errors.email or password", hasItem("is invalid"));
+        given().baseUri(BASE_URL).when().contentType(ContentType.JSON).body(String.format("{\"user\":{\"email\":\"%s\",\"password\":\"%s\"}}", email, "wrong_password")).post("/api/users/login").then().statusCode(422).body("errors.email or password", hasItem("is invalid"));
     }
 
 }

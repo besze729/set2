@@ -42,14 +42,14 @@ public class SearchingByTagTest extends AbstractTest {
 
     @Test(dataProvider = "articleTags")
     public void apiVerificationByArticlesTag(String tag) {
-        given().baseUri(API_URL).when().get("/api/articles?tag={tag}&limit=10&offset=0", tag).then().statusCode(200)
+        given().baseUri(BASE_URL).when().get("/api/articles?tag={tag}&limit=10&offset=0", tag).then().statusCode(200)
                 .body("articles.tagList", not(empty())).body("articles.tagList", everyItem(hasItem(tag)));
     }
 
     @Test
     public void apiNegativeVerification() {
         String tag = "invalid_tag_name";
-        given().baseUri(API_URL).when().get("/api/articles?tag={tag}&limit=10&offset=0", tag).then().statusCode(200)
+        given().baseUri(BASE_URL).when().get("/api/articles?tag={tag}&limit=10&offset=0", tag).then().statusCode(200)
                 .body("articlesCount", equalTo(0));
     }
 

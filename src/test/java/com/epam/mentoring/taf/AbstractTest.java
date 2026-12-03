@@ -16,10 +16,6 @@ abstract public class AbstractTest {
 
     protected static final String BASE_URL = "https://conduit-realworld-example-app.fly.dev";
 
-    protected static final String UI_URL = "https://conduit-realworld-example-app.fly.dev";
-
-    protected static final String API_URL = "https://conduit-realworld-example-app.fly.dev";
-
     protected WebDriver driver;
     protected WebDriverWait wait;
 
