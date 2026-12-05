@@ -18,7 +18,7 @@ import org.testng.annotations.Test;
 
 public class SearchingByTagTest extends AbstractTest {
 
-    @Test
+    @Test(groups = "ui")
     public void uiVerification() {
         List<WebElement> tags = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(
                 By.xpath("//div[@class='sidebar']//button[contains(@class,'tag-pill')]")));

@@ -6,8 +6,9 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -20,11 +21,14 @@ abstract public class AbstractTest {
     protected WebDriverWait wait;
 
     @BeforeClass
-    public void initialisation() throws MalformedURLException {
+    public void validateBaseUrl() {
         if (BASE_URL == null || BASE_URL.isBlank()) {
             throw new IllegalStateException("Set the application base URL with -Dbase.url=<URL>.");
         }
+    }
 
+    @BeforeMethod(onlyForGroups = "ui")
+    public void initialisation() throws MalformedURLException {
         String gridUrl = System.getProperty("grid.url");
         if (gridUrl == null) {
             WebDriverManager.chromedriver().setup();
@@ -36,10 +40,15 @@ abstract public class AbstractTest {
         wait = new WebDriverWait(driver, 2);
     }
 
-    @AfterClass
+    @AfterMethod(alwaysRun = true)
     public void terminate() {
         if (driver != null) {
-            driver.quit();
+            try {
+                driver.quit();
+            } finally {
+                driver = null;
+                wait = null;
+            }
         }
     }
 

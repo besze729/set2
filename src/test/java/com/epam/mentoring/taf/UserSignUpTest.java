@@ -14,13 +14,12 @@ public class UserSignUpTest extends AbstractTest {
     private final String email = "test_user@example.com";
     private final String password = "test_password";
 
-    @Test
+    @Test(groups = "ui")
     public void uiVerification() {
         int uniqueId = (int) (Math.random() * 100);
         String username = this.username + uniqueId;
         String email = this.email.replace("@", "." + uniqueId + "@");
 
-        driver.get(BASE_URL);
         driver.findElement(By.xpath("//li/a[text()=' Sign up ']")).click();
         driver.findElement(By.xpath("//input[@placeholder='Username']")).sendKeys(username);
         driver.findElement(By.xpath("//input[@placeholder='Email']")).sendKeys(email);
